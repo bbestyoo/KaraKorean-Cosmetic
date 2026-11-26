@@ -6,20 +6,17 @@ import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
 import { useState } from 'react';
 import { formatPrice } from '@/lib/pricing';
-
-type ShippingTier = 'kathmandu_pokhara' | 'tier2' | 'tier3' | 'remote';
-
-const SHIPPING_METHODS: { id: ShippingTier; label: string; price: number }[] = [
-  { id: 'kathmandu_pokhara', label: 'Kathmandu & Pokhara Valley', price: 99 },
-  { id: 'tier2', label: 'Tier 2 Cities', price: 135 },
-  { id: 'tier3', label: 'Tier 3 Cities', price: 160 },
-  { id: 'remote', label: 'Remote Areas', price: 220 },
-];
+import {
+  DEFAULT_SHIPPING_TIER,
+  getShippingCost,
+  SHIPPING_METHODS,
+  type ShippingTier,
+} from '@/lib/shipping';
 
 export default function CartPage() {
   const router = useRouter();
   const { items, removeItem, updateQuantity, getTotalPrice } = useCart();
-  const [shippingTier, setShippingTier] = useState<ShippingTier>('kathmandu_pokhara');
+  const [shippingTier, setShippingTier] = useState<ShippingTier>(DEFAULT_SHIPPING_TIER);
 
   if (items.length === 0) {
     return (
@@ -40,7 +37,7 @@ export default function CartPage() {
   }
 
   const subtotal = getTotalPrice();
-  const shippingCost = SHIPPING_METHODS.find(m => m.id === shippingTier)?.price ?? 99;
+  const shippingCost = getShippingCost(shippingTier);
   const total = subtotal + shippingCost;
 
   return (

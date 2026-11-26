@@ -89,7 +89,7 @@ const shippingSections = [
   },
   {
     title: "Shipping Charges & Free Delivery",
-    body: "We offer free shipping across Nepal on all orders above NPR 3,500. For orders below this amount, a small delivery fee applies based on your location: Kathmandu & Pokhara valley NPR 99, Tier 2 cities NPR 135, Tier 3 cities NPR 160, and remote areas NPR 220.",
+    body: "We offer free shipping across Nepal on all orders above NPR 3,500. For orders below this amount, a delivery fee applies based on your location: Kathmandu, Lalitpur & Bhaktapur NPR 99; Pokhara, Butwal & Narayanghat NPR 170; and all other cities — including Nepalgunj, Syangja, Itahari and Dharan — NPR 200.",
   },
   {
     title: "Cash on Delivery (COD)",

@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
+      // Images are already optimized in R2 / at the source, so skip Vercel's
+      // Image Optimization API (and its usage-based billing).
+      unoptimized: true,
       remotePatterns: [
         {
           protocol: 'https',
@@ -27,13 +30,6 @@ const nextConfig = {
           pathname:'/**',
         }
       ],
-      // Cache optimized images for 365 days
-      minimumCacheTTL: 31536000,
-      // Use modern formats (webp, avif) when supported
-      formats: ['image/avif', 'image/webp'],
-      // Increase dangerouslyAllowSVG for icons/logos
-      dangerouslyAllowSVG: true,
-      contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     },
     // Optimize bundle size
     compress: true,

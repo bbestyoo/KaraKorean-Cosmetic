@@ -8,6 +8,13 @@ import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice } from '@/lib/pricing';
 import {
+  DEFAULT_SHIPPING_TIER,
+  getShippingCost,
+  getShippingLabel,
+  SHIPPING_METHODS,
+  type ShippingTier,
+} from '@/lib/shipping';
+import {
   createMetaEventId,
   getMetaExternalId,
   getMetaFbc,
@@ -52,15 +59,6 @@ interface CheckoutOrderResponse {
   };
 }
 
-type ShippingTier = 'kathmandu_pokhara' | 'tier2' | 'tier3' | 'remote';
-
-const SHIPPING_METHODS: { id: ShippingTier; label: string; description: string; price: number }[] = [
-  { id: 'kathmandu_pokhara', label: 'Home Delivery — Kathmandu & Pokhara Valley', description: 'Standard delivery within valley', price: 99 },
-  { id: 'tier2', label: 'Home Delivery — Tier 2 Cities', description: 'Delivery to major cities', price: 135 },
-  { id: 'tier3', label: 'Home Delivery — Tier 3 Cities', description: 'Delivery to smaller cities', price: 160 },
-  { id: 'remote', label: 'Delivery — Remote Areas', description: 'Delivery to remote areas', price: 220 },
-];
-
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, getTotalPrice, clearCart } = useCart();
@@ -68,7 +66,7 @@ export default function CheckoutPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'qr'>('cod');
   const [transactionId, setTransactionId] = useState('');
-  const [shippingTier, setShippingTier] = useState<ShippingTier>('kathmandu_pokhara');
+  const [shippingTier, setShippingTier] = useState<ShippingTier>(DEFAULT_SHIPPING_TIER);
 
   // Coupon state
   const [couponCode, setCouponCode] = useState('');
@@ -147,7 +145,7 @@ export default function CheckoutPage() {
   };
 
   const subtotal = getTotalPrice();
-  const shippingCost = SHIPPING_METHODS.find(m => m.id === shippingTier)?.price ?? 99;
+  const shippingCost = getShippingCost(shippingTier);
 
   // Compute discount from coupon
   const discountAmount = (() => {
@@ -239,7 +237,7 @@ export default function CheckoutPage() {
         email: formData.email,
         shippingAddress: formData.shippingAddress,
         shippingCost,
-        shippingMethod: SHIPPING_METHODS.find(m => m.id === shippingTier)?.label ?? '',
+        shippingMethod: getShippingLabel(shippingTier),
         discountAmount,
         couponCode: couponResult ? couponResult.code : undefined,
         paymentMethod,
