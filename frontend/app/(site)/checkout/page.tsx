@@ -426,15 +426,15 @@ export default function CheckoutPage() {
                 </h2>
 
                 <div className="space-y-4">
-                  {/* Street Address */}
+                  {/* Full Address */}
                   <div>
                     <label className="block text-sm font-medium text-gray-900 mb-2">
-                      Street Address <span className="text-red-500">*</span>
+                      Full Address <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       name="shippingAddress"
-                      placeholder="Enter street address"
+                      placeholder="Example: Maharajgunj, Kathmandu, Bagmati, Nepal"
                       value={formData?.shippingAddress}
                       onChange={(e) => {
                         handleInputChange(e);
@@ -706,7 +706,7 @@ export default function CheckoutPage() {
                 ))}
               </div>
 
-              {/* Promo Code */}
+              {/* Promo Code UI commented out for now (frontend only).
               <div className="mb-6 pb-6 border-b border-gray-200">
                 <div className="flex gap-2">
                   <input
@@ -740,6 +740,7 @@ export default function CheckoutPage() {
                   </p>
                 )}
               </div>
+              */}
 
               {/* Pricing */}
               <div className="space-y-3 mb-6">
