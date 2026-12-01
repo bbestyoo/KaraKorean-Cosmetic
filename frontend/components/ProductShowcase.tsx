@@ -202,7 +202,7 @@ export default function ProductShowcase({
                       }
                       className={`${product.in_stock === false ? 'bg-neutral-300 text-neutral-500 cursor-not-allowed' : 'bg-[#0f3b2b] text-white hover:bg-black hover:scale-105'} p-2 sm:p-3 rounded-full transition-all`}
                     >
-                      <ShoppingCart className="w-3.5 sm:w-4 h-3.5 sm:h-4 cursor-pointer" />
+                      <ShoppingCart className="w-4.5 sm:w-4 h-4.5 sm:h-4 cursor-pointer" />
                     </button>
                   </div>
                 </div>
