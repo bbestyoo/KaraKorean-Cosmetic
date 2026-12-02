@@ -1,10 +1,8 @@
 {
   "version": 2,
-  "builds": [
-    { "src": "package.json", "use": "@vercel/next" }
-  ],
-  "installCommand": "npm install",
-  "buildCommand": "npm run build",
+  "framework": "nextjs",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm run build",
   "env": {
     "NEXT_PUBLIC_API_BASE_URL": "https://api.karakoreanbeauty.com/shop"
   }
