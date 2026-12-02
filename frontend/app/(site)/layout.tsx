@@ -32,12 +32,12 @@ async function fetchList(url: string): Promise<string[]> {
 async function fetchBanner(): Promise<BannerData | null> {
   try {
     const res = await fetch(`${API_ORIGIN}/shop/api/banner/`, {
-      next: { revalidate: REVALIDATE },
+      next: { revalidate: REVALIDATE, tags: ["banner"] },
     });
     if (!res.ok) return null;
     const data = await res.json();
-    if (Array.isArray(data) && data.length > 0) return data[0];
-    return null;
+    if (!Array.isArray(data)) return null;
+    return data.find((item) => item?.text?.trim()) ?? null;
   } catch {
     return null;
   }

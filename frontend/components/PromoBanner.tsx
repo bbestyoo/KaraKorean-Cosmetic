@@ -8,10 +8,10 @@ export interface BannerData {
   link_url?: string | null;
 }
 
-const DEFAULT_TEXT = "Teej Special Sale is Live! MASSIVE!! Up to 80% off on selected items.";
-
 export function PromoBanner({ banner }: { banner?: BannerData | null }) {
-  const text = banner?.text || DEFAULT_TEXT;
+  const text = banner?.text?.trim();
+  if (!text) return null;
+
   const linkText = banner?.link_text || "Shop Now";
   const linkUrl = (banner?.link_url || "").trim() || "/products";
 
