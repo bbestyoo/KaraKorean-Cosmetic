@@ -89,10 +89,15 @@ class ProductsAdmin(ImportExportModelAdmin,admin.ModelAdmin):
 
 
 class BannerAdmin(admin.ModelAdmin):
-    list_display = ['name', 'is_active', 'display_order', 'updated_at']
+    list_display = ['name', 'has_image', 'is_active', 'display_order', 'updated_at']
     list_editable = ['is_active', 'display_order']
     list_filter = ['is_active']
     search_fields = ['name', 'text']
+    fields = ['name', 'text', 'link_text', 'link_url', 'image', 'image_alt', 'is_active', 'display_order']
+
+    @admin.display(boolean=True, description='Hero image')
+    def has_image(self, obj):
+        return bool(obj.image)
 
 admin.site.register(Product,ProductsAdmin)
 admin.site.register(UseCase,UseCaseAdmin)

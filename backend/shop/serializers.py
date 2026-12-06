@@ -194,6 +194,14 @@ class UseCaseSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class BannerSerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+
     class Meta:
         model = Banner
-        fields = ['id', 'name', 'text', 'link_text', 'link_url', 'display_order']
+        fields = ['id', 'name', 'text', 'link_text', 'link_url', 'image', 'image_alt', 'display_order']
+
+    def get_image(self, obj):
+        if not obj.image:
+            return None
+        request = self.context.get('request')
+        return request.build_absolute_uri(obj.image.url) if request else obj.image.url

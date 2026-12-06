@@ -172,9 +172,11 @@ class Concern(models.Model):
 
 class Banner(models.Model):
     name = models.CharField(max_length=200, help_text="Internal admin label for this banner")
-    text = models.TextField(help_text="The banner message shown to customers")
+    text = models.TextField(blank=True, null=True, help_text="The banner message shown to customers")
     link_text = models.CharField(max_length=100, blank=True, null=True, help_text="Optional call-to-action label, e.g. 'Shop Now'")
     link_url = models.CharField(max_length=500, blank=True, null=True, help_text="Optional link the CTA points to, e.g. /products")
+    image = models.ImageField(upload_to='banners/', blank=True, null=True, help_text="Optional hero banner image. When set, it replaces the default home page hero.")
+    image_alt = models.CharField(max_length=200, blank=True, null=True, help_text="Alt text for the hero banner image")
     is_active = models.BooleanField(default=True)
     display_order = models.PositiveIntegerField(default=0, help_text="Lower numbers are shown first")
     created_at = models.DateTimeField(auto_now_add=True)

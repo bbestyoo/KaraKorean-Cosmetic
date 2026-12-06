@@ -624,7 +624,7 @@ class TaggedProductsView(APIView):
 class BannerView(APIView):
     def get(self, request, format=None):
         banners = Banner.objects.filter(is_active=True)
-        serializer = BannerSerializer(banners, many=True)
+        serializer = BannerSerializer(banners, many=True, context={'request': request})
         return Response(serializer.data)
 
 
