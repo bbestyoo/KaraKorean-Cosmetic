@@ -1,41 +1,58 @@
 import BestSellers from "@/components/best-sellers";
-import Brands from "../../components/brands";
 import Collections from "@/components/collections";
 import FeaturedProductsDeferred from "@/components/FeaturedProductsDeferred";
 import TrendingProductsDeferred from "@/components/TrendingProductsDeferred";
-import Image from "next/image";
-import Link from "next/link";
+import LandingHero from "@/components/LandingHero";
 import NewnessSection from "@/components/NewnessSection";
-import { RevealOnScroll } from "@/components/RevealOnScroll";
-import NewArrivalsCarousel from "@/components/NewArrivalsCarousel";
 import SpringCollection from "@/components/SpringCollection";
-import WhyChooseKara from "@/components/WhyChooseKara";
-import { Heart } from "lucide-react";
-export default function Home() {
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.karakoreanbeauty.com/shop";
+const API_ORIGIN = API_BASE_URL.replace(/\/shop\/?$/, "");
+const REVALIDATE = 300;
+
+type HomeBanner = {
+  id: number;
+  name: string;
+  image: string | null;
+  image_alt?: string | null;
+};
+
+async function fetchHomeBanner(): Promise<HomeBanner | null> {
+  try {
+    const res = await fetch(`${API_ORIGIN}/shop/api/banner/`, {
+      next: { revalidate: REVALIDATE, tags: ["banner"] },
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data)) return null;
+    return (
+      data.find(
+        (item) => typeof item?.image === "string" && item.image.trim() !== ""
+      ) ?? null
+    );
+  } catch {
+    return null;
+  }
+}
+
+export default async function Home() {
+  // Resolved at build/ISR time: an uploaded banner image wins, otherwise the
+  // default "glow like / never before" hero is rendered.
+  const banner = await fetchHomeBanner();
+
   return (
     <>
-      <section className="relative w-full mt-12 md:mt-0 h-[25vh] md:h-[85vh] overflow-hidden bg-primary-container">
-        <Image
-          src="/images/karamainbanner.webp"
-          alt="Kara Korean Beauty - Premium Korean Cosmetics"
-          width={2560}
-          height={1016}
-          sizes="100vw"
-          priority
-          fetchPriority="high"
-          placeholder="blur"
-          blurDataURL="data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAgAPu1iqk2ppaQiMAgBMB2JYwC7ABog287xQLld4AD+yWh+jXeSSHlNWDTdG3a1Q1+Cgb64EvAM33X48Rr5J69QAA=="
-          className="block w-full h-[25vh] md:h-[77vh] object-contain"
-        />
-        <Brands />
-      </section>
+      <LandingHero
+        bannerImage={banner?.image}
+        bannerAlt={banner?.image_alt || banner?.name}
+      />
 
       <main>
-        {/* ── DESKTOP HERO SECTION (md and up) ── */}
-                <FeaturedProductsDeferred />
+        <FeaturedProductsDeferred />
         {/* Collections Section */}
         <div className=" py-10 mt-0 md:py-20 mdLmt-10">
-                    <BestSellers />
+          <BestSellers />
         </div>
         <Collections />
         <TrendingProductsDeferred />
